@@ -104,6 +104,7 @@ ghpdf *.md -O -q
 
 - GitHub-flavored markdown styling
 - Syntax highlighting for code blocks
+- Mermaid diagrams rendered as SVG
 - Tables, task lists, footnotes, and more
 - Page break support
 - Optional page numbers
@@ -123,6 +124,29 @@ Insert page breaks using any of these formats:
 <!-- pagebreak -->
 \pagebreak
 ```
+
+### Mermaid Diagrams
+
+Fenced code blocks tagged with `mermaid` are rendered to SVG at conversion time and embedded in the PDF:
+
+````
+```mermaid
+flowchart LR
+    A[Markdown] --> B[ghpdf] --> C[PDF]
+```
+````
+
+**Renderers (in order of preference):**
+
+1. **Local — [mermaid-cli](https://github.com/mermaid-js/mermaid-cli) (`mmdc`)**: used automatically if `mmdc` is on `$PATH`. Works offline. Install once:
+   ```bash
+   npm install -g @mermaid-js/mermaid-cli
+   # or
+   brew install mermaid-cli
+   ```
+2. **Remote — [mermaid.ink](https://mermaid.ink)**: fallback when `mmdc` is not available. Requires network access.
+
+If both fail, the block is preserved as a regular code block. Set `GHPDF_MERMAID_OFFLINE=1` to disable the network fallback (offline-only mode).
 
 ## License
 

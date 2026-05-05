@@ -376,6 +376,19 @@ kbd {
     vertical-align: super;
 }
 
+/* Mermaid diagrams (rendered to PNG before PDF generation) */
+.mermaid {
+    text-align: center;
+    margin: 16px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.mermaid img {
+    max-width: 100%;
+    height: auto;
+}
+
 /* Abbreviations */
 abbr[title] {
     border-bottom: 1px dotted #656d76;
